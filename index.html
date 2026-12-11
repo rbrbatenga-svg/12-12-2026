@@ -21,51 +21,41 @@ body{margin:0;background:radial-gradient(130% 70% at 50% 0,#3b2445,var(--bg) 70%
 </head>
 <body>
 <style>
-.top{text-align:center;padding:clamp(20px,4vw,40px) 16px 12px}
-.top small{display:block;color:var(--peach);font-size:15px;margin-bottom:6px}
-h1{font:700 clamp(28px,6vw,46px)/1.1 "Silkscreen",monospace;margin:0;color:var(--ink);text-shadow:3px 3px 0 #8c3a5c;text-wrap:balance}
+html,body{height:100%}
+body{display:flex;flex-direction:column;min-height:100svh}
+.top{text-align:center;padding:clamp(10px,2.4svh,26px) 16px 6px}
+.top small{display:block;color:var(--peach);font-size:14px;margin-bottom:4px}
+h1{font:700 clamp(22px,5vw,38px)/1.1 "Silkscreen",monospace;margin:0;color:var(--ink);text-shadow:3px 3px 0 #8c3a5c;text-wrap:balance}
+.stage{flex:1;padding:6px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:0}
+.frame{width:min(100%,900px,calc((100svh - 210px) * 1.5));background:var(--plum);padding:clamp(5px,1.2vw,10px);border-radius:16px;box-shadow:0 0 0 3px #5a3d73,0 20px 50px rgba(0,0,0,.5)}
+*{-webkit-tap-highlight-color:transparent}
+canvas:focus{outline:none}
+canvas{display:block;width:100%;aspect-ratio:3/2;image-rendering:pixelated;border-radius:8px;background:#000;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
+.bar{width:min(100%,900px,calc((100svh - 210px) * 1.5));display:flex;align-items:center;gap:10px;margin-top:10px}
+.bar p{flex:1;margin:0;color:var(--mute);font-size:14px;line-height:1.35}
+.ic{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2c1d3b;color:var(--ink);box-shadow:inset 0 0 0 2px #5a3d73;display:grid;place-items:center;cursor:pointer;text-decoration:none}
+.ic svg{width:20px;height:20px}
+.ic:hover{background:#3a2850}
+.ic[aria-busy=true]{opacity:.6;cursor:progress}
+.ic:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+.msg{min-height:1.2em;margin:4px 0 0;color:var(--peach);font-size:13px;text-align:center}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:2px 16px 10px}
+@media (orientation:landscape) and (max-height:520px){.top{display:none}.frame,.bar{width:min(100%,calc((100svh - 100px) * 1.5))}.stage{padding-top:10px}footer{display:none}}
 </style>
 <header class="top">
   <small>a little story, made by Rex</small>
   <h1>Happy 21st, Cessy</h1>
 </header>
-
-<style>
-.stage{padding:8px 10px 10px;display:flex;flex-direction:column;align-items:center}
-.frame{width:min(100%,900px,calc((100svh - 150px) * 1.5));background:var(--plum);padding:clamp(6px,1.4vw,12px);border-radius:18px;box-shadow:0 0 0 3px #5a3d73,0 24px 60px rgba(0,0,0,.5)}
-*{-webkit-tap-highlight-color:transparent}
-canvas:focus{outline:none}
-canvas{display:block;width:100%;aspect-ratio:3/2;image-rendering:pixelated;border-radius:8px;background:#000;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
-.row{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:14px}
-.row button{min-height:48px;padding:0 20px;border-radius:24px;border:0;font:600 17px "Pixelify Sans",sans-serif;cursor:pointer;touch-action:none}
-#tap{background:var(--rose);color:#2a1222;min-width:140px;box-shadow:0 4px 0 #9c3f5d}
-#tap:active{transform:translateY(2px);box-shadow:0 2px 0 #9c3f5d}
-.ghost{background:#2c1d3b;color:var(--ink);box-shadow:inset 0 0 0 2px #5a3d73}
-button:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
-.note{color:var(--mute);font-size:15px;text-align:center;margin:12px auto 0;max-width:46ch}
-</style>
 <main class="stage">
   <div class="frame"><canvas id="scr" tabindex="0" aria-label="Story game. Tap to continue; some moments ask you to tap or hold."></canvas></div>
-  <div class="row">
-    <button id="tap">Tap / Hold</button>
-    <button class="ghost" id="snd">Sound: on</button>
-    <button class="ghost" id="rst">Start over</button>
+  <div class="bar">
+    <p>Tap the screen to keep the story going. Some moments need your help, so watch for the little hints.</p>
+    <button class="ic" id="snd" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="w1" d="M16.5 8.5a5 5 0 0 1 0 7"/><path id="w2" d="M19 6a8.5 8.5 0 0 1 0 12"/><path id="mx" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg></button>
+    <a class="ic" id="dl" href="video.mp4" target="_blank" rel="noopener" aria-label="Save the video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 20h16"/></svg></a>
+    <button class="ic" id="rst" aria-label="Start over"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
   </div>
-  <p class="note">Tap the screen to keep the story going. Some moments need your help, so watch for the little hints.</p>
+  <p class="msg" id="msg" role="status"></p>
 </main>
-
-<style>
-.film{padding:clamp(28px,5vw,56px) 16px 56px;display:flex;flex-direction:column;align-items:center}
-.film h2{font:700 clamp(22px,4.5vw,32px)/1.1 "Silkscreen",monospace;margin:0 0 6px;color:var(--peach)}
-.film p{color:var(--mute);margin:0 0 16px;text-align:center}
-.film video{width:min(100%,900px);aspect-ratio:3/2;border-radius:14px;background:#000;box-shadow:0 0 0 3px #5a3d73,0 20px 50px rgba(0,0,0,.45)}
-footer{text-align:center;color:var(--mute);font-size:14px;padding:0 16px 32px}
-</style>
-<section class="film" aria-labelledby="fh">
-  <h2 id="fh">The film version</h2>
-  <p>The same story, playing by itself.</p>
-  <video controls playsinline preload="metadata" src="video.mp4"></video>
-</section>
 <footer>Made with a lot of pixels and a little courage. Advanced happy birthday, Cessy.</footer>
 
 <script>
@@ -289,8 +279,12 @@ setInterval(()=>{if(!ac||!track)return;const tr=TR[track],e=60/tr.bpm/2;for(cons
 /* input */
 const down=e=>{e.preventDefault();HOLD=true;press(pt(e))},up=()=>{HOLD=false};
 cv.addEventListener('pointerdown',down);addEventListener('pointerup',up);addEventListener('pointercancel',up);
-const tapb=document.getElementById('tap');tapb.addEventListener('pointerdown',e=>{e.preventDefault();HOLD=true;press(null)});
-const snd=document.getElementById('snd');snd.addEventListener('click',()=>{on=!on;audio();if(mg)mg.gain.value=on?.55:0;snd.textContent='Sound: '+(on?'on':'off')});
+const snd=document.getElementById('snd');snd.addEventListener('click',()=>{on=!on;audio();if(mg)mg.gain.value=on?.55:0;snd.setAttribute('aria-pressed',String(!on));snd.setAttribute('aria-label',on?'Mute sound':'Unmute sound');['w1','w2'].forEach(i=>document.getElementById(i).style.display=on?'':'none');document.getElementById('mx').style.display=on?'none':''});
+(async()=>{const a=document.getElementById('dl'),msg=document.getElementById('msg');let d=null;try{d=window.claude?await window.claude.use('downloads'):null}catch(e){d=null}if(!d)return;
+ a.addEventListener('click',async ev=>{ev.preventDefault();if(a.getAttribute('aria-busy')==='true')return;a.setAttribute('aria-busy','true');msg.textContent='Preparing the video...';
+  try{const r=await fetch('video.mp4');if(!r.ok)throw{code:'unavailable'};const b=await r.blob();await d.save({filename:'Happy 21st Cessy.mp4',data:b});msg.textContent='Video saved.'}
+  catch(e){const c=e&&e.code;msg.textContent=c==='declined'?'Download cancelled.':c==='host_unavailable'?'Open this page in a browser to save the video.':c==='rate_limited'?'One moment, then try again.':'The video could not be saved here. Try again.'}
+  finally{a.removeAttribute('aria-busy')}})})();
 document.getElementById('rst').addEventListener('click',()=>{audio();go(0)});
 addEventListener('keydown',e=>{if((e.code==='Space'||e.code==='Enter')&&!e.repeat){e.preventDefault();HOLD=true;press(null)}});
 addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter')HOLD=false});
